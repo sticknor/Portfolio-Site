@@ -5,6 +5,7 @@ const { pathname, showProcess = false } = Astro.props;
 
 const navLinks = [
   ...(showProcess ? [{ to: "/notes", label: "Notes" }] : []),
+  { to: "/ingredients", label: "Ingredients" },
   { to: "/about", label: "About" },
 ];
 ---

@@ -38,6 +38,19 @@ const WEBP_QUALITY = 80;
 Airtable.configure({ endpointUrl: "https://api.airtable.com", apiKey: API_KEY });
 const base = Airtable.base(BASE_ID);
 
+function spreadRank(title) {
+  const match = String(title).match(/\b(VIII|VII|VI|IV|IX|III|II|X|V|I)\b/);
+  const order = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
+  return match ? order[match[1]] : 100;
+}
+
+function ingredientsBucket(title, description) {
+  const text = `${title} ${description}`;
+  if (/photograph|documentation|\bWIP\b/i.test(text)) return "photos";
+  if (/\bspread\b/i.test(title)) return "comic";
+  return "photos";
+}
+
 function fetchAll(tableName, options = {}) {
   return new Promise((resolve, reject) => {
     const rows = [];
@@ -184,6 +197,24 @@ async function main() {
   }
   await writeJSON("works.json", works);
   await writeJSON("dateCollections.json", dateCollections);
+
+  const ingredients = { comic: [], photos: [] };
+  for (const record of workRows) {
+    const title = record.get("Title") ?? "";
+    const description = record.get("Description") ?? "";
+    if (!/ingredients/i.test(`${title} ${description}`)) continue;
+    const image = works[record.id]?.image;
+    if (!image) continue;
+    const item = {
+      title,
+      description,
+      year: record.get("Year") ?? "",
+      image,
+    };
+    ingredients[ingredientsBucket(title, description)].push(item);
+  }
+  ingredients.comic.sort((a, b) => spreadRank(a.title) - spreadRank(b.title));
+  await writeJSON("ingredients.json", ingredients);
 
   // ---------------------------------------------------------------- About
   // (after Works so "Splash Images" — a linked-records field into Works —

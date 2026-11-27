@@ -1,0 +1,160 @@
+---
+import Layout from "../layouts/Layout.astro";
+import about from "../data/about.json";
+import {
+  featuredInstagramUrl,
+  instagramPostUrl,
+  instagramProfileUrl,
+  mailingListUrl,
+  recipeFormEmbedUrl,
+} from "../lib/ingredients.js";
+
+const instagramVideo = instagramPostUrl(featuredInstagramUrl);
+---
+
+<Layout title={`Ingredients — ${about.siteTitle}`}>
+  <div class="pageShell" style={{ minHeight: "100vh" }}>
+    <div class="ingredientsBand">
+      <div class="pageInner ingredientsBandInner">
+        <div class="ingredientsTop">
+        <section class="ingredientsFormColumn" aria-label="Send a recipe">
+          <iframe
+            class="ingredientsEmbed"
+            src={recipeFormEmbedUrl}
+            title="Send a recipe"
+            loading="lazy"
+          ></iframe>
+          <p class="ingredientsFinePrint">
+            By submitting, you agree to let me publish your recipe and name in Ingredients and any
+            related promotion. You'll keep the rights to your recipe!
+          </p>
+        </section>
+        <aside class="ingredientsReelSlot" aria-label="Instagram reel">
+          {
+            instagramVideo ? (
+              <blockquote
+                class="instagram-media"
+                data-instgrm-permalink={instagramVideo}
+                data-instgrm-version="14"
+              >
+                <a href={instagramVideo} target="_blank" rel="noreferrer">
+                  Watch on Instagram
+                </a>
+              </blockquote>
+            ) : (
+              <div class="ingredientsReelPlaceholder">
+                <a href={instagramProfileUrl} target="_blank" rel="noreferrer">
+                  Instagram reel
+                </a>
+              </div>
+            )
+          }
+        </aside>
+        </div>
+      </div>
+    </div>
+
+    <div class="pageInner ingredientsBelow">
+      <div class="ingredientsStory">
+        <article class="ingredientsBlock">
+          <div class="ingredientsBlockCopy">
+            <h2>Ingredients is a Thanksgiving-themed comic about the phases of creativity.</h2>
+            <p class="type-prose">
+              It tells the story of one family gathering through illustrated diagrams, hand-painted
+              spreads and poetic writing.
+            </p>
+          </div>
+          <figure class="ingredientsBlockFigure">
+            <img
+              src="/ingredients/spread-1.jpg"
+              alt="Ingredients I, a hand-painted book spread"
+              width="3000"
+              height="1941"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </article>
+
+        <article class="ingredientsBlock">
+          <div class="ingredientsBlockCopy">
+            <h2>Want to submit?</h2>
+            <p class="type-prose">
+              We're gathering dishes to include in a recipes section in the back of the book.
+            </p>
+            <ol class="ingredientsSteps type-prose">
+              <li>
+                Share your recipe. Fill out the form above with your recipe and a photo of the dish
+                if you have one. If you want to include a story about the recipe, we're happy to
+                have that too.
+              </li>
+              <li>
+                My family will test and pick our favorites. Selected recipes will be published in Ingredients
+                with your name.
+              </li>
+              <li>
+                In return for your contribution, I'll send you the original artwork.
+              </li>
+            </ol>
+          </div>
+          <figure class="ingredientsBlockFigure">
+            <img
+              src="/ingredients/original-art.jpg"
+              alt="Framed painting of a handwritten shopping list, a tulip, and ingredients laid out below"
+              width="767"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </article>
+
+        <article class="ingredientsBlock">
+          <div class="ingredientsBlockCopy">
+            <h2>A page for your recipe</h2>
+            <p class="type-prose">
+              If your recipe is selected, it will be included in the recipes section of the book.
+            </p>
+          </div>
+          <figure class="ingredientsBlockFigure">
+            <img
+              src="/ingredients/book-open.jpg"
+              alt="Ingredients held open, showing a painted spread of a shopping list and ingredients"
+              width="1024"
+              height="720"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </article>
+
+        <article class="ingredientsBlock">
+          <div class="ingredientsBlockCopy">
+            <h2>Follow along</h2>
+            <p class="type-prose">
+              Process updates will be shared to
+              <a class="clickable" href={instagramProfileUrl} target="_blank" rel="noreferrer">@sammytthebrave</a>.
+              To be notified when the book is available, join
+              <a class="clickable" href={mailingListUrl} target="_blank" rel="noreferrer">the mailing list</a>.
+            </p>
+          </div>
+          <figure class="ingredientsBlockFigure">
+            <img
+              src="/ingredients/studio-wall.jpg"
+              alt="Hand-painted pages in progress on the studio wall"
+              width="2250"
+              height="3000"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </article>
+      </div>
+    </div>
+  </div>
+  {
+    instagramVideo && (
+      <script async src="https://www.instagram.com/embed.js"></script>
+    )
+  }
+</Layout>

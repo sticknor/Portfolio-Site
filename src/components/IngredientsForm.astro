@@ -1,0 +1,90 @@
+<form class="ingredientsForm" id="ingredients-form" novalidate>
+  <label class="ingredientsField">
+    <span class="type-label">Name</span>
+    <input name="name" type="text" autocomplete="name" required maxlength="200" />
+  </label>
+  <label class="ingredientsField">
+    <span class="type-label">Email</span>
+    <input name="email" type="email" autocomplete="email" required maxlength="200" />
+  </label>
+  <label class="ingredientsField">
+    <span class="type-label">Dish name</span>
+    <input name="dish" type="text" required maxlength="200" />
+  </label>
+  <label class="ingredientsField">
+    <span class="type-label">Recipe</span>
+    <textarea name="recipe" required maxlength="8000" rows="8"></textarea>
+  </label>
+  <label class="ingredientsField">
+    <span class="type-label">Photo <span class="ingredientsOptional">optional</span></span>
+    <input name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
+  </label>
+  <label class="ingredientsHoneypot" aria-hidden="true">
+    Company
+    <input name="company" type="text" tabindex="-1" autocomplete="off" />
+  </label>
+  <button class="ingredientsSubmit clickable" type="submit">Send recipe</button>
+  <p class="ingredientsStatus" role="status"></p>
+</form>
+
+<script>
+  const form = document.getElementById("ingredients-form");
+  const status = form?.querySelector(".ingredientsStatus");
+
+  function setStatus(message) {
+    if (status) status.textContent = message;
+  }
+
+  async function preparePhoto(file) {
+    if (!file || file.size === 0) return null;
+    const bitmap = await createImageBitmap(file).catch(() => null);
+    if (!bitmap) return file;
+    const maxEdge = 1600;
+    const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return file;
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.82));
+    if (!blob) return file;
+    return new File([blob], "photo.jpg", { type: "image/jpeg" });
+  }
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const dish = String(data.get("dish") || "").trim();
+    const recipe = String(data.get("recipe") || "").trim();
+    if (!name || !email || !dish || !recipe) {
+      setStatus("Name, email, dish name, and recipe are required.");
+      return;
+    }
+    const button = form.querySelector("button");
+    if (button) button.disabled = true;
+    setStatus("Sending…");
+    try {
+      const photo = data.get("photo");
+      if (photo instanceof File && photo.size > 0) {
+        data.set("photo", await preparePhoto(photo));
+      } else {
+        data.delete("photo");
+      }
+      const response = await fetch("/api/ingredients", { method: "POST", body: data });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok || !payload.ok) {
+        setStatus(payload.error || "Could not save your recipe.");
+        return;
+      }
+      form.reset();
+      setStatus("Saved. Thank you.");
+    } catch {
+      setStatus("Could not save your recipe.");
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+</script>

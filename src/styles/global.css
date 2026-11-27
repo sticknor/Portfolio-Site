@@ -1182,3 +1182,358 @@ iframe {
 .processEarlier .processPostDate {
   font-weight: 400;
 }
+
+/*
+ * Everything on the page sits in one centred column, so the margins grow on
+ * wide screens while the form, reel and story keep the same left and right
+ * edges.
+ */
+.ingredientsBand {
+  --ingredients-width: 960px;
+  background: #f4f4f4;
+}
+
+.ingredientsBelow {
+  --ingredients-width: 960px;
+}
+
+.ingredientsBandInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.ingredientsBelow {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-10);
+}
+
+/*
+ * Story rows use the same quiet system as Notes and About: body-size bold
+ * titles, a narrow left column, and a hairline centred in the gap between rows.
+ */
+.ingredientsStory {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--ingredients-width);
+  margin-inline: auto;
+}
+
+.ingredientsBlock {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  column-gap: var(--space-8);
+  align-items: start;
+  padding: calc(var(--section-gap) / 2) 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.ingredientsBlock:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ingredientsBlock:last-child {
+  padding-bottom: 0;
+}
+
+.ingredientsBlockCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  order: 2;
+}
+
+.ingredientsBlockCopy h2 {
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  line-height: var(--line-height-prose);
+}
+
+.ingredientsBlockCopy p {
+  margin: 0;
+}
+
+.ingredientsBlockCopy a {
+  font-weight: 600;
+  color: inherit;
+}
+
+.ingredientsSteps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.ingredientsSteps li {
+  padding-left: 0.25rem;
+}
+
+.ingredientsSteps li::marker {
+  color: var(--color-text-label);
+}
+
+.ingredientsBlockFigure {
+  margin: 0;
+  min-width: 0;
+}
+
+.ingredientsBlockFigure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/*
+ * The Airtable form is a cross-origin iframe, so it cannot report its own
+ * height. These heights come from measuring the live form at each width, plus
+ * about 30px of headroom so small wording changes in Airtable do not cause an
+ * inner scrollbar. Re-measure if the form's title or fields change a lot.
+ */
+.ingredientsEmbed {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: 1060px;
+  aspect-ratio: auto;
+  border: 0;
+  background: #fff;
+}
+
+@container ingredients-form (max-width: 579px) {
+  .ingredientsEmbed {
+    height: 1080px;
+  }
+}
+
+@container ingredients-form (max-width: 529px) {
+  .ingredientsEmbed {
+    height: 1150px;
+  }
+}
+
+@container ingredients-form (max-width: 469px) {
+  .ingredientsEmbed {
+    height: 1200px;
+  }
+}
+
+@container ingredients-form (max-width: 389px) {
+  .ingredientsEmbed {
+    height: 1240px;
+  }
+}
+
+@container ingredients-form (max-width: 359px) {
+  .ingredientsEmbed {
+    height: 1310px;
+  }
+}
+
+@container ingredients-form (max-width: 329px) {
+  .ingredientsEmbed {
+    height: 1375px;
+  }
+}
+
+@container ingredients-form (max-width: 309px) {
+  .ingredientsEmbed {
+    height: 1420px;
+  }
+}
+
+@container ingredients-form (max-width: 279px) {
+  .ingredientsEmbed {
+    height: 1480px;
+  }
+}
+
+@container ingredients-form (max-width: 271px) {
+  .ingredientsEmbed {
+    height: 1530px;
+  }
+}
+
+.ingredientsFinePrint {
+  margin: 0;
+  max-width: 600px;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+.ingredientsTop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  column-gap: var(--space-8);
+  align-items: start;
+  width: 100%;
+  max-width: var(--ingredients-width);
+  margin-inline: auto;
+}
+
+.ingredientsFormColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+  container: ingredients-form / inline-size;
+}
+
+.ingredientsReelSlot {
+  justify-self: end;
+  width: 380px;
+}
+
+.ingredientsReelSlot .instagram-media,
+.ingredientsReelSlot iframe {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+.ingredientsReelPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+}
+
+.ingredientsReelPlaceholder a {
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-caption);
+  text-decoration: none;
+}
+
+.ingredientsForm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 520px;
+}
+
+.ingredientsField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+}
+
+.ingredientsOptional {
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-text-subtle);
+}
+
+.ingredientsField input,
+.ingredientsField textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 0;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  line-height: var(--line-height-prose);
+}
+
+.ingredientsField textarea {
+  min-height: 8em;
+  resize: vertical;
+}
+
+.ingredientsField input[type="file"] {
+  padding: 10px 12px;
+}
+
+.ingredientsHoneypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.ingredientsSubmit {
+  align-self: flex-start;
+  margin: 0;
+  padding: 10px 16px;
+  border: 0;
+  background: #000;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ingredientsSubmit:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ingredientsStatus {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+@media screen and (min-width: 861px) {
+  .ingredientsBandInner {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+}
+
+@media screen and (max-width: 860px) {
+  .ingredientsBand,
+  .ingredientsBelow {
+    --ingredients-width: 520px;
+  }
+
+  .ingredientsTop {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-6);
+  }
+
+  .ingredientsFormColumn {
+    justify-self: center;
+    width: min(100%, 520px);
+    margin-inline: auto;
+  }
+
+  .ingredientsReelSlot {
+    justify-self: center;
+    width: min(100%, 360px);
+    margin-inline: auto;
+  }
+
+  .ingredientsBelow {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-8);
+  }
+
+  .ingredientsBlock {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-3);
+    padding: var(--space-4) 0;
+  }
+
+  .ingredientsBlockFigure {
+    width: min(100%, 240px);
+  }
+}
